@@ -5,49 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Car Export Services from the USA</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f7fc;
-            color: #1a1a2e;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 800px;
-            margin: 50px auto;
-            background: #ffffff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        h1, h2 {
-            color: #0d6efd;
-            text-align: center;
-        }
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-        ul li::before {
-            content: '✅';
-            margin-right: 8px;
-        }
-        .contact {
-            text-align: center;
-            margin-top: 20px;
-        }
-        .contact a {
-            display: inline-block;
-            background: #0d6efd;
-            color: #fff;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 5px;
-            margin-top: 10px;
-        }
-        .contact a:hover {
-            background: #094db1;
-        }
+        body { font-family: Arial, sans-serif; background-color: #f4f7fc; color: #1a1a2e; margin: 0; padding: 0; }
+        .container { max-width: 950px; margin: 40px auto; background: #ffffff; padding: 24px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,.1); }
+        h1, h2, h3 { color: #0d6efd; text-align: center; }
+        ul { list-style: none; padding: 0; }
+        ul li::before { content: '✅'; margin-right: 8px; }
+        .contact { text-align: center; margin-top: 20px; }
+        .contact a { display: inline-block; background: #0d6efd; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 10px; }
+        .contact a:hover { background: #094db1; }
+
+        .calc-wrap { margin-top: 28px; border-top: 2px solid #e8eefc; padding-top: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+        .field { display: flex; flex-direction: column; }
+        label { font-size: .92rem; margin-bottom: 4px; font-weight: 700; text-align: left; }
+        input { padding: 8px; border: 1px solid #c7d2f0; border-radius: 6px; font-size: .95rem; }
+        .section { margin-top: 22px; background: #f9fbff; border: 1px solid #dce6ff; border-radius: 8px; padding: 16px; }
+        .results { margin-top: 10px; background: #fff; border: 1px solid #dbe7ff; border-radius: 8px; padding: 10px; }
+        .result-line { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #eef2ff; }
+        .result-line:last-child { border-bottom: none; }
+        .grand { font-weight: 700; color: #0d6efd; }
+        .muted { color: #4f5b7b; font-size: .9rem; }
+        @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -55,7 +33,7 @@
         <h1>Car Export Services from the USA</h1>
         <h2>Your Trusted Independent Car Dealer in Houston, Texas</h2>
         <p>We specialize in exporting high-quality vehicles from the USA directly to your doorstep! Partnering with the largest auction house, Manheim, we offer access to an extensive inventory of vehicles at competitive prices.</p>
-        
+
         <h2>Why Choose Us?</h2>
         <ul>
             <li>Access to Manheim’s Largest Auction Inventory</li>
@@ -64,7 +42,7 @@
             <li>Direct Shipping to Dubai, Qatar, Kuwait, Sharjah</li>
             <li>Personalized Support Throughout the Process</li>
         </ul>
-        
+
         <h2>Our Process</h2>
         <ol>
             <li><strong>Vehicle Selection:</strong> Choose from a wide range of cars available at Manheim Auctions.</li>
@@ -72,7 +50,48 @@
             <li><strong>Shipping & Delivery:</strong> We arrange secure transportation and shipment to your destination.</li>
             <li><strong>Final Delivery:</strong> Receive your vehicle hassle-free at your preferred location.</li>
         </ol>
-        
+
+        <div class="calc-wrap">
+            <h2>Texas Title Transfer Dashboard (Harris County Estimate)</h2>
+            <p class="muted">Sales tax is calculated at 6.25% of sale price. You can edit all fees below (registration, title, plate, county fees, and salvage/bonded extras).</p>
+
+            <div class="section">
+                <h3>Base Inputs</h3>
+                <div class="grid">
+                    <div class="field"><label for="salePrice">Car Sale Price ($)</label><input id="salePrice" type="number" step="0.01" value="10000"></div>
+                    <div class="field"><label for="titleFee">Title Application Fee ($)</label><input id="titleFee" type="number" step="0.01" value="33"></div>
+                    <div class="field"><label for="registrationFee">Registration Fee ($)</label><input id="registrationFee" type="number" step="0.01" value="75"></div>
+                    <div class="field"><label for="registrationTransferFee">Registration Transfer Fee ($)</label><input id="registrationTransferFee" type="number" step="0.01" value="2.50"></div>
+                    <div class="field"><label for="plateFee">Metal Plate Fee ($)</label><input id="plateFee" type="number" step="0.01" value="6.50"></div>
+                    <div class="field"><label for="countyFees">All Harris County Fees Combined ($)</label><input id="countyFees" type="number" step="0.01" value="25"></div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Normal Title Transfer</h3>
+                <div id="normalResults" class="results"></div>
+            </div>
+
+            <div class="section">
+                <h3>Salvage Title Transfer</h3>
+                <div class="grid">
+                    <div class="field"><label for="salvageExtra">Extra Salvage Processing Fees ($)</label><input id="salvageExtra" type="number" step="0.01" value="65"></div>
+                </div>
+                <div id="salvageResults" class="results"></div>
+            </div>
+
+            <div class="section">
+                <h3>Bonded Title Transfer (Harris County / TxDMV Method)</h3>
+                <p class="muted">Bond amount is calculated as 1.5 × vehicle value.</p>
+                <div class="grid">
+                    <div class="field"><label for="bondMultiplier">Bond Multiplier</label><input id="bondMultiplier" type="number" step="0.01" value="1.5"></div>
+                    <div class="field"><label for="bondRate">Surety Bond Cost Rate (%)</label><input id="bondRate" type="number" step="0.01" value="2"></div>
+                    <div class="field"><label for="bondedExtra">Bonded Title Additional Fees ($)</label><input id="bondedExtra" type="number" step="0.01" value="15"></div>
+                </div>
+                <div id="bondedResults" class="results"></div>
+            </div>
+        </div>
+
         <div class="contact">
             <h2>Let’s Get Started!</h2>
             <p>Contact us today to explore your options and get the best deals on car exports from the USA.</p>
@@ -92,6 +111,56 @@
     </div>
 
     <script>
+    const currency = v => `$${Number(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const num = id => Number(document.getElementById(id).value) || 0;
+
+    function line(label, value, isGrand = false) {
+        return `<div class="result-line ${isGrand ? 'grand' : ''}"><span>${label}</span><span>${currency(value)}</span></div>`;
+    }
+
+    function calculateDashboard() {
+        const salePrice = num('salePrice');
+        const salesTax = salePrice * 0.0625;
+        const titleFee = num('titleFee');
+        const registrationFee = num('registrationFee');
+        const registrationTransferFee = num('registrationTransferFee');
+        const plateFee = num('plateFee');
+        const countyFees = num('countyFees');
+
+        const normalTotal = salesTax + titleFee + registrationFee + registrationTransferFee + plateFee + countyFees;
+        document.getElementById('normalResults').innerHTML = [
+            line('Sales Tax (6.25%)', salesTax),
+            line('Title Application Fee', titleFee),
+            line('Registration Fee', registrationFee),
+            line('Registration Transfer Fee', registrationTransferFee),
+            line('Metal Plate Fee', plateFee),
+            line('All County Fees', countyFees),
+            line('Normal Transfer Total', normalTotal, true)
+        ].join('');
+
+        const salvageExtra = num('salvageExtra');
+        const salvageTotal = normalTotal + salvageExtra;
+        document.getElementById('salvageResults').innerHTML = [
+            line('Normal Transfer Subtotal', normalTotal),
+            line('Salvage Additional Fees', salvageExtra),
+            line('Salvage Transfer Total', salvageTotal, true)
+        ].join('');
+
+        const bondMultiplier = num('bondMultiplier');
+        const bondRate = num('bondRate') / 100;
+        const bondedExtra = num('bondedExtra');
+        const bondAmount = salePrice * bondMultiplier;
+        const bondCostEstimate = bondAmount * bondRate;
+        const bondedTotal = normalTotal + bondedExtra + bondCostEstimate;
+        document.getElementById('bondedResults').innerHTML = [
+            line('Normal Transfer Subtotal', normalTotal),
+            line(`Bond Amount (${bondMultiplier} × vehicle value)`, bondAmount),
+            line(`Estimated Bond Premium (${(bondRate * 100).toFixed(2)}%)`, bondCostEstimate),
+            line('Bonded Title Extra Fees', bondedExtra),
+            line('Bonded Transfer Total', bondedTotal, true)
+        ].join('');
+    }
+
     function submitForm() {
         const formData = {
             name: document.getElementById('name').value,
@@ -104,12 +173,15 @@
             body: JSON.stringify(formData)
         })
         .then(response => response.json())
-        .then(data => {
+        .then(() => {
             alert('Inquiry sent successfully!');
             document.getElementById('inquiryForm').reset();
         })
         .catch(error => console.error('Error:', error));
     }
+
+    document.querySelectorAll('.calc-wrap input').forEach(input => input.addEventListener('input', calculateDashboard));
+    calculateDashboard();
     </script>
 </body>
 </html>
